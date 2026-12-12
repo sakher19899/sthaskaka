@@ -1,0 +1,34 @@
+# Generated for static Next.js export on Hostinger
+Options -MultiViews
+DirectorySlash Off
+ErrorDocument 404 /404.html
+RewriteEngine On
+
+# HTTPS and canonical host (www.sathasokaka.com)
+RewriteCond %{HTTP_HOST} ^sathasokaka\.com$ [NC]
+RewriteRule ^(.*)$ https://www.sathasokaka.com/$1 [R=301,L]
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP_HOST} ^(www\.)?sathasokaka\.com$ [NC]
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# Strip trailing slash (Next.js default trailingSlash: false)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.+)/$ /$1 [R=308,L]
+
+# Directory with index.html (e.g. /) and extensionless pages -> .html
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.*)$ $1/index.html [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2?|png|jpe?g|webp|avif|svg|ico|gif)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
